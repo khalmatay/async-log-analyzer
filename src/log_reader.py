@@ -1,12 +1,10 @@
-import requests
+import glob
+from typing import List
 
 
-def read_logs_from_file(file_path):
-    with open(file_path, "r") as file:
-        return file.readlines()
-
-
-def read_logs_from_url(url):
-    response = requests.get(url)
-    response.raise_for_status()
-    return response.text.splitlines()
+def read_logs_from_files(path) -> List:
+    lines = []
+    for file_name in glob.iglob(path):
+        with open(file_name, 'r') as f:
+            lines.extend(f.readlines())
+    return lines
