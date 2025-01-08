@@ -4,11 +4,11 @@ from log_parser import parse_log_line
 from log_reader import read_logs_from_files
 
 parser = argparse.ArgumentParser(
-    prog='analyzer',
-    description='Analyzer tool for  NGINX logs.',
-    epilog="Example: analyzer --path logs/*.log --format markdown"
+    prog="analyzer",
+    description="Analyzer tool for  NGINX logs.",
+    epilog="Example: analyzer --path logs/*.log --format markdown",
 )
-parser.add_argument('--path', help='path to logs(local or URL).')
+parser.add_argument("--path", help="path to logs(local or URL).")
 
 args = parser.parse_args()
 logs = read_logs_from_files(args.path)
