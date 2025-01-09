@@ -52,7 +52,7 @@ def generate_markdown_report(stats):
 """
     for status, count in stats["most_common_statuses"]:
         name = HTTP_RESPONSE_STATUS_CODES.get(status, "Unknown")
-        report += f"| {status} | {name} |{count} |\n"
+        report += f"| {status} | {name} | {count} |\n"
 
     return report
 
@@ -88,7 +88,7 @@ def generate_adoc_report(stats):
 
 [cols="1,1,1", options="header"]
 |===
-| Код | Имя                  | Количество
+| Код | Имя | Количество
 """
     for status, count in stats["most_common_statuses"]:
         name = HTTP_RESPONSE_STATUS_CODES.get(status, "Unknown")
