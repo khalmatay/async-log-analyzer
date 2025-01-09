@@ -4,12 +4,12 @@
 [cols="1,1", options="header"]
 |===
 | Метрика | Значение
-| Название файла/файлов | logs/access.txt, logs/example.txt, logs/logs.txt
-| Начальная дата | 2016-11-01
+| Название файла/файлов | https://raw.githubusercontent.com/elastic/examples/master/Common%20Data%20Formats/nginx_logs/nginx_logs
+| Начальная дата | None
 | Конечная дата | None
-| Количество запросов | 2355014
-| Средний размер ответа | 1640.52b
-| 95p размера ответа | 2963.0b
+| Количество запросов | 51462
+| Средний размер ответа | 659509.51b
+| 95p размера ответа | 1768.0b
 |===
 
 == Наиболее запрашиваемые ресурсы
@@ -17,11 +17,9 @@
 [cols="1,1", options="header"]
 |===
 | Ресурс | Количество запросов
-| /Multi-channelled.png | 220
-| /user-facing.hmtl | 215
-| /product.htm | 215
-| /emulation.gif | 212
-| /Innovative.svg | 212
+| /downloads/product_1 | 30285
+| /downloads/product_2 | 21104
+| /downloads/product_3 | 73
 
 |===
 
@@ -29,10 +27,10 @@
 
 [cols="1,1,1", options="header"]
 |===
-| Код | Имя                  | Количество
-| 200 | OK | 1966200
-| 400 | Bad Request | 78115
-| 500 | Internal Server Error | 77808
-| 301 | Moved Permanently | 77798
-| 302 | Found | 77621
+| Код | Имя | Количество
+| 404 | Not Found | 33876
+| 304 | Unknown | 13330
+| 200 | OK | 4028
+| 206 | Unknown | 186
+| 403 | Forbidden | 38
 |===

@@ -4,7 +4,7 @@ from log_collect_statistics import collect_statistics
 from log_filter import filter_logs_by_time
 from log_generate_report import generate_report, save_report_to_file
 from log_parser import parse_log_line
-from log_reader import read_logs_from_files
+from log_reader import read_logs_from_files, read_logs_from_url
 
 parser = argparse.ArgumentParser(
     prog="analyzer",
@@ -18,7 +18,11 @@ parser.add_argument("--format", help="markdown or adoc", default="markdown")
 
 args = parser.parse_args()
 
-logs, file_names = read_logs_from_files(args.path)
+if args.path.startswith("http://") or args.path.startswith("https://"):
+    logs = read_logs_from_url(args.path)
+    file_names = [args.path]
+else:
+    logs, file_names = read_logs_from_files(args.path)
 
 parsed_logs = []
 for line in logs:
