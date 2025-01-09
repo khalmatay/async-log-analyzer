@@ -33,8 +33,8 @@ def generate_markdown_report(stats):
 | Начальная дата          | {stats.get('start_date', 'N/A')} |
 | Конечная дата           | {stats.get('end_date', 'N/A')} |
 | Количество запросов     | {stats['total_requests']} |
-| Средний размер ответа   | {stats['avg_response_size']} |
-| 95p размера ответа      | {stats.get('p95_response_size', 'N/A')} |
+| Средний размер ответа   | {stats['avg_response_size']}b |
+| 95p размера ответа      | {stats.get('p95_response_size', 'N/A')}b |
 
 #### Наиболее запрашиваемые ресурсы
 
@@ -68,8 +68,8 @@ def generate_adoc_report(stats):
 | Начальная дата | {stats.get('start_date', 'N/A')}
 | Конечная дата | {stats.get('end_date', 'N/A')}
 | Количество запросов | {stats['total_requests']}
-| Средний размер ответа | {stats['avg_response_size']}
-| 95p размера ответа | {stats.get('p95_response_size', 'N/A')}
+| Средний размер ответа | {stats['avg_response_size']}b
+| 95p размера ответа | {stats.get('p95_response_size', 'N/A')}b
 |===
 
 == Наиболее запрашиваемые ресурсы

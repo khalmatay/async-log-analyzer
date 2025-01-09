@@ -27,6 +27,7 @@ for line in logs:
     except ValueError as e:
         print(f"Ошибка парсинга строки: {e}")
 
+print(parsed_logs[:3])
 filtered_logs = filter_logs_by_time(parsed_logs, args.from_date, args.to_date)
 
 statistics = collect_statistics(filtered_logs,
