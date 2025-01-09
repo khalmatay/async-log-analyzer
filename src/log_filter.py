@@ -1,3 +1,4 @@
+import re
 from datetime import datetime, timezone
 
 
@@ -21,5 +22,19 @@ def filter_logs_by_time(logs, from_date=None, to_date=None):
             continue
 
         filtered_logs.append(log)
+
+    return filtered_logs
+
+
+def filter_logs_by_field(logs, field, value):
+    if not field or not value:
+        return logs
+
+    filtered_logs = []
+    pattern = re.compile(value)
+
+    for log in logs:
+        if field in log and pattern.match(log[field]):
+            filtered_logs.append(log)
 
     return filtered_logs

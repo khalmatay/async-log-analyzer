@@ -1,6 +1,6 @@
 import pytest
 
-from src import filter_logs_by_time
+from src import filter_logs_by_time, filter_logs_by_field
 
 
 @pytest.fixture
@@ -42,3 +42,25 @@ def test_invalid_date_format():
     invalid_logs = [{"datetime": "invalid_date"}]
     result = filter_logs_by_time(invalid_logs)
     assert len(result) == 0
+
+
+def test_filter_logs_by_field():
+    logs = [
+        {"method": "GET", "user_agent": "Mozilla/5.0", "resource": "/index.html"},
+        {"method": "POST", "user_agent": "Opera/10.0", "resource": "/submit.html"},
+        {"method": "GET", "user_agent": "Mozilla/5.0", "resource": "/about.html"},
+    ]
+
+    result = filter_logs_by_field(logs, "method", "GET")
+    assert len(result) == 2
+    assert result[0]["method"] == "GET"
+    assert result[1]["method"] == "GET"
+
+    result = filter_logs_by_field(logs, "user_agent", "Mozilla.*")
+    assert len(result) == 2
+    assert result[0]["user_agent"] == "Mozilla/5.0"
+    assert result[1]["user_agent"] == "Mozilla/5.0"
+
+    result = filter_logs_by_field(logs, "resource", "/index.html")
+    assert len(result) == 1
+    assert result[0]["resource"] == "/index.html"
