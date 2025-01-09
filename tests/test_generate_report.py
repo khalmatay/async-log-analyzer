@@ -11,6 +11,8 @@ def test_markdown_report_format():
         "p95_response_size": 2400.75,
         "most_requested_resources": [("/index.html", 5), ("/about.html", 3)],
         "most_common_statuses": [("200", 7), ("404", 3)],
+        "http_methods": {"GET": 7, "POST": 3},
+        "user_agents": {"Mozilla": 5, "Opera": 2},
     }
 
     report = generate_markdown_report(stats)
@@ -35,6 +37,8 @@ def test_adoc_report_format():
         "p95_response_size": 2400.75,
         "most_requested_resources": [("/index.html", 5), ("/about.html", 3)],
         "most_common_statuses": [("200", 7), ("404", 3)],
+        "http_methods": {"GET": 7, "POST": 3},
+        "user_agents": {"Mozilla": 5, "Opera": 2},
     }
 
     report = generate_adoc_report(stats)

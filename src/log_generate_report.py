@@ -36,6 +36,24 @@ def generate_markdown_report(stats):
 | Средний размер ответа   | {stats['avg_response_size']}b |
 | 95p размера ответа      | {stats.get('p95_response_size', 'N/A')}b |
 
+#### HTTP methods
+
+| Метод     | Количество      |
+|-----------|-----------------|
+"""
+    for method, count in stats["http_methods"].items():
+        report += f"| {method} | {count} |\n"
+
+    report += """
+#### User Agents
+
+| httpUserAgent         | Количество      |
+|-----------------------|-----------------|
+"""
+    for agent, count in stats["user_agents"].items():
+        report += f"| {agent} | {count} |\n"
+
+    report += """
 #### Наиболее запрашиваемые ресурсы
 
 | Ресурс         | Количество запросов |
@@ -70,6 +88,30 @@ def generate_adoc_report(stats):
 | Количество запросов | {stats['total_requests']}
 | Средний размер ответа | {stats['avg_response_size']}b
 | 95p размера ответа | {stats.get('p95_response_size', 'N/A')}b
+|===
+
+== HTTP methods
+
+[cols="1,1", options="header"]
+|===
+| Метод | Количество
+"""
+    for method, count in stats["http_methods"].items():
+        report += f"| {method} | {count}\n"
+
+    report += """
+|===
+
+== User Agents
+
+[cols="1,1", options="header"]
+|===
+| httpUserAgent | Количество
+"""
+    for agent, count in stats["user_agents"].items():
+        report += f"| {agent} | {count}\n"
+
+    report += """
 |===
 
 == Наиболее запрашиваемые ресурсы

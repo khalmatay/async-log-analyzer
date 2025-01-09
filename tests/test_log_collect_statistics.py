@@ -57,3 +57,29 @@ def test_empty_logs():
     assert stats["p95_response_size"] == 0
     assert stats["most_requested_resources"] == []
     assert stats["most_common_statuses"] == []
+
+
+def test_http_methods():
+    parsed_logs = [
+        {"method": "GET", "resource": "/index.html", "status": "200", "size": "512"},
+        {"method": "POST", "resource": "/submit.html", "status": "404", "size": "256"},
+        {"method": "GET", "resource": "/index.html", "status": "200", "size": "1024"},
+        {"method": "DELETE", "resource": "/delete.html", "status": "500", "size": "128"},
+        {"method": "GET", "resource": "/index.html", "status": "200", "size": "768"},
+    ]
+    stats = collect_statistics(parsed_logs)
+    assert stats["http_methods"] == {"GET": 3, "POST": 1, "DELETE": 1}
+
+
+def test_user_agents_grouped():
+    parsed_logs = [
+        {"user_agent": "Mozilla/5.0", "method": "GET", "resource": "/index.html", "status": "200", "size": "512"},
+        {"user_agent": "Mozilla/5.0 (X11; Linux x86_64)", "method": "POST", "resource": "/submit.html", "status": "404",
+         "size": "256"},
+        {"user_agent": "Opera/10.0", "method": "GET", "resource": "/index.html", "status": "200", "size": "1024"},
+        {"user_agent": "Mozilla/5.0 (Macintosh; U; Intel Mac OS X)", "method": "DELETE", "resource": "/delete.html",
+         "status": "500", "size": "128"},
+        {"user_agent": "Opera/9.80", "method": "GET", "resource": "/index.html", "status": "200", "size": "768"},
+    ]
+    stats = collect_statistics(parsed_logs)
+    assert stats["user_agents"] == {"Mozilla": 3, "Opera": 2}
