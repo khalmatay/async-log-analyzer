@@ -1,0 +1,62 @@
+
+== Общая информация
+
+[cols="1,1", options="header"]
+|===
+| Метрика | Значение
+| Название файла/файлов | logs/access.txt, logs/example.txt, logs/logs.txt
+| Начальная дата | 2024-11-01
+| Конечная дата | None
+| Количество запросов | 2355013
+| Средний размер ответа | 1640.52b
+| 95p размера ответа | 2963.0b
+|===
+
+== HTTP methods
+
+[cols="1,1", options="header"]
+|===
+| Метод | Количество
+| GET | 1576667
+| PUT | 155582
+| DELETE | 156168
+| POST | 155428
+| HEAD | 155419
+| PATCH | 155749
+
+|===
+
+== User Agents
+
+[cols="1,1", options="header"]
+|===
+| httpUserAgent | Количество
+| Mozilla | 1884334
+| Opera | 470679
+
+|===
+
+== Наиболее запрашиваемые ресурсы
+
+[cols="1,1", options="header"]
+|===
+| Ресурс | Количество запросов
+| /Multi-channelled.png | 220
+| /user-facing.hmtl | 215
+| /product.htm | 215
+| /emulation.gif | 212
+| /Innovative.svg | 212
+
+|===
+
+== Наиболее часто встречающиеся коды ответов
+
+[cols="1,1,1", options="header"]
+|===
+| Код | Имя | Количество
+| 200 | OK | 1966200
+| 400 | Bad Request | 78115
+| 500 | Internal Server Error | 77808
+| 301 | Moved Permanently | 77798
+| 302 | Found | 77621
+|===
