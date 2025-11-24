@@ -1,4 +1,6 @@
+# log_parser.py
 import re
+from exceptions import InvalidLogFormatError
 
 
 def parse_log_line(line):
@@ -8,5 +10,6 @@ def parse_log_line(line):
     )
     match = re.match(pattern, line)
     if not match:
-        raise ValueError(f"Строка не соответствует формату: {line}")
+        # было ValueError, теперь наш кастомный InvalidLogFormatError
+        raise InvalidLogFormatError(f"Строка не соответствует формату: {line}")
     return match.groupdict()
