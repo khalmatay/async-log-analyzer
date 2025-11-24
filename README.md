@@ -5,7 +5,7 @@
 
 ### Шаг 1: Клонирование репозитория
 ```bash
-git clone https://github.com/central-university-dev/3-python-khalmatay.git
+git clone https://github.com/khalmatay/async-log-analyzer.git
 ```
 ### Шаг 2: Установка зависимостей
 ```bash
@@ -88,4 +88,5 @@ pytest -v
 [analyzer_output.md](https://github.com/central-university-dev/3-python-khalmatay/blob/master/analyzer_output.md)
 
 [analyzer_output.adoc](https://github.com/central-university-dev/3-python-khalmatay/blob/master/analyzer_output.adoc)
+
 
